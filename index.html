@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page — Fatangare Siddhi Sopan</title>
+    <meta name="description" content="Personal biography, education, projects, and skills of Siddhi Sopan Phatangare.">
+    <meta name="keywords" content="AI, Data Engineering, Computer Networking, Kyoto, Japan, RAG, FastAPI, Python">
+    <meta name="author" content="Fatangare Siddhi Sopan (ファタンガレ シッディソパン)">
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #FFF1E4;
+            --bg-sidebar: #234e8a;
+            --sidebar-text: #f3f4f6;
+            --sidebar-muted: #9ca3af;
+            --accent: #6b8cb9;
+            --accent-dark: #49668f;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .profile-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            background: var(--bg-card);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .sidebar {
+            background-color: var(--bg-sidebar);
+            color: var(--sidebar-text);
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .profile-pic {
+            text-align: center;
+        }
+
+        .profile-pic img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar h3 {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #93c5fd;
+            border-bottom: 1px solid rgba(147, 197, 253, 0.3);
+            padding-bottom: 4px;
+        }
+
+        .sidebar ul {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.92rem;
+        }
+
+        .sidebar a {
+            color: #bfdbfe;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+
+        .meter-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        progress {
+            width: 100%;
+            height: 8px;
+            accent-color: var(--accent);
+        }
+
+        .media-box {
+            margin-top: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .media-box iframe,
+        .media-box audio {
+            width: 100%;
+            border-radius: 8px;
+            border: 0;
+        }
+
+        .main-content {
+            padding: 34px 38px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .hero {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 18px;
+        }
+
+        .hero h1 {
+            margin: 0 0 4px;
+            font-size: 1.9rem;
+            color: var(--text-main);
+        }
+
+        .hero .jp-name {
+            margin: 0 0 12px;
+            font-size: 1.05rem;
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .objective {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .section-heading {
+            margin: 0 0 14px;
+            padding: 8px 14px;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 1.05rem;
+            border-radius: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .entry {
+            margin-bottom: 18px;
+            padding-left: 14px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .entry h4 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .entry .meta {
+            margin: 2px 0 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .entry ul,
+        .clean-list {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.94rem;
+        }
+
+        .entry li,
+        .clean-list li {
+            margin-bottom: 5px;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            background: #eff6ff;
+            color: var(--accent-dark);
+            border: 1px solid #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 860px) {
+            body {
+                padding: 12px;
+            }
+            .profile-shell {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-shell">
+        <aside class="sidebar">
+            <div class="profile-pic">
+                <img src="img\ProfilePhoto.jpeg" alt="Profile photo">
+            </div>
+
+            <section>
+                <h3>Contacts</h3>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:st312661@m2.kcg.edu">st312661@m2.kcg.edu</a></li>
+                    <li><strong>Phone:</strong> +81 080-2893-8964</li>
+                    <li><strong>Location:</strong> <address style="display: inline; font-style: normal;">Kamigyo Ward, Kyoto, Japan</address></li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Core Strengths</h3>
+                <ul>
+                    <li>Iterative, hands-on builder mindset</li>
+                    <li>Step-by-step debugging &amp; testing</li>
+                    <li>Attention to visual &amp; textual precision</li>
+                    <li>Academic integrity &amp; clear documentation</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li class="meter-row">
+                        <span class="meter-label"><span>Python / pandas / Jupyter</span><span>85%</span></span>
+                        <progress max="100" value="85">85%</progress>
+                    </li>
+                    <li class="meter-row">
+                        <span class="meter-label"><span>FastAPI / LangChain / RAG</span><span>70%</span></span>
+                        <progress max="100" value="70">70%</progress>
+                    </li>
+                    <li class="meter-row">
+                        <span class="meter-label"><span>Cisco Packet Tracer / VLSM</span><span>75%</span></span>
+                        <progress max="100" value="75">75%</progress>
+                    </li>
+                    <li class="meter-row">
+                        <span class="meter-label"><span>Overleaf (LaTeX)</span><span>80%</span></span>
+                        <progress max="100" value="80">80%</progress>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Languages</h3>
+                <ul>
+                    <li class="meter-row">
+                        <span class="meter-label"><span>English</span><span>90%</span></span>
+                        <progress max="100" value="90">90%</progress>
+                    </li>
+                    <li class="meter-row">
+                        <span class="meter-label"><span>Japanese (Studying)</span><span>30%</span></span>
+                        <progress max="100" value="30">30%</progress>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Personal Details</h3>
+                <ul>
+                    <li><strong>Date of Birth:</strong> 2005/02/24</li>
+                    <li><strong>Age:</strong> 21</li>
+                    <li><strong>Nationality:</strong> Indian</li>
+                    <li><strong>Arrived in Japan:</strong> November 25, 2026</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Hobbies &amp; Creative Interests</h3>
+                <ul>
+                    <li>Hand-drawn sketching &amp; and painting</li>
+                    <li>Studying Japanese &amp; and watching anime</li>
+                    <li>Traveling</li>
+                    <li>Listening Songs</li>
+                </ul>
+                <div class="media-box">
+                    <audio controls>
+                        <source src="audio\透明になっていく.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </section>
+
+            <section>
+                <h3>Current Location</h3>
+                <div class="media-box">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26137.049302944943!2d135.7366477!3d35.0294899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600107de85d3c657%3A0x6c4c63c9e7e461f1!2sKamigyo%20Ward%2C%20Kyoto%2C%20Japan!5e0!3m2!1sen!2sjp!4v1700000000000!5m2!1sen!2sjp"
+                        height="190"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Map of Kamigyo Ward, Kyoto">
+                    </iframe>
+                </div>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <header class="hero">
+                <h1>Fatangare Siddhi Sopan</h1>
+                <p class="jp-name">ファタンガレ シッディソパン</p>
+                <p class="objective">
+                    <strong>Hands-on AI, data engineering, and networking builder</strong> based in Kyoto, Japan. Passionate about designing practical software systems, verifying configurations methodically, and combining technical precision with creative storytelling.
+                </p>
+            </header>
+
+            <section>
+                <h3 class="section-heading">Education</h3>
+
+                <article class="entry">
+                    <h4>Graduate Studies (Current Program)</h4>
+                    <p class="meta">The Kyoto College of Graduate Studies for Informatics (KCGI) Kyoto, Japan</p>
+                    <ul>
+                        <li>Pursuing Master of Science in Information Technology in Web Systems Development.</li>
+                    </ul>
+                </article>
+
+                <article class="entry">
+                    <h4>Undergraduate Degree </h4>
+                    <p class="meta">Dr. Vithalrao Vikhe Patil College Of Engineering, Ahilyanagar, Maharashtra, India</p>
+                    <ul>
+                        <li>Completed Bachelors of Engineering in Computer Science and Design Engineering in July 2026.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section>
+                <h3 class="section-heading">Projects &amp; Technical Experience</h3>
+
+                <article class="entry">
+                    <h4>Local RAG Study Assistant (<code>ai-study-assistant</code>)</h4>
+                    <p class="meta">April 2026</p>
+                    <ul>
+                        <li>Built a local Retrieval-Augmented Generation (RAG) study assistant to query study documents accurately.</li>
+                        <li>Implemented backend retrieval chains and vector indexing using FastAPI, LangChain, FAISS, PyPDF, and HuggingFaceEmbeddings (<code>all-MiniLM-L6-v2</code>).</li>
+                        <li>Integrated Ollama (<code>phi3</code>) for local inference with a React frontend running on <code>localhost:3000</code>.</li>
+                    </ul>
+                </article>
+
+                <article class="entry">
+                    <h4>AI-Powered DSA Visualization &amp; Learning Platform</h4>
+                    <p class="meta">October – November 2025</p>
+                    <ul>
+                        <li>Designed the database schema, ER diagrams, multi-level DFDs, and system architecture using Overleaf.</li>
+                        <li>Planned integration of Large Language Models (LLMs) and Text-to-Speech (TTS) narration for interactive Data Structures and Algorithms learning.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section>
+                <h3 class="section-heading">Tools &amp; Environment</h3>
+                <ul class="clean-list">
+                    <li><strong>Local Environment:</strong> Windows PC, Anaconda Python, Jupyter Notebooks, pandas.</li>
+                    <li><strong>Cloud &amp; Automation:</strong> Google Colab and n8n AI Agent nodes for LLM execution and workflow automation.</li>
+                    <li><strong>Documentation:</strong> Overleaf (LaTeX) for academic diagrams and clean, minimalist reports.</li>
+                </ul>
+            </section>
+            
+            <video width="100%" controls autoplay loop muted>
+                <source src="video\Fujii Kaze -  Matsuri (Official Video).mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <div class="media-box">
+                <iframe width="560" height="315" 
+                    src="https://www.youtube.com/embed/q7y4av-Dr4I?si=PrDxq1VC8os-4hzh" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+            </div>
+
+            <footer>
+                <small><strong>Fatangare Siddhi Sopan (ファタンガレ シッディソパン)</strong></small>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
